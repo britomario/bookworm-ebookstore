@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* Semantic colour tokens: every component uses these names, so dark/light stay consistent. */
+@theme inline {
+  --color-bg: var(--bw-bg);
+  --color-surface: var(--bw-surface);
+  --color-surface-2: var(--bw-surface-2);
+  --color-field: var(--bw-field);
+  --color-line: var(--bw-line);
+  --color-line-strong: var(--bw-line-strong);
+  --color-fg: var(--bw-fg);
+  --color-muted: var(--bw-muted);
+  --color-primary: var(--bw-primary);
+  --color-primary-hover: var(--bw-primary-hover);
+  --color-on-primary: var(--bw-on-primary);
+  --color-on-danger: var(--bw-on-danger);
+  --color-on-success: var(--bw-on-success);
+  --color-link: var(--bw-link);
+  --color-success: var(--bw-success);
+  --color-danger: var(--bw-danger);
+  --color-warning: var(--bw-warning);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --bw-bg: #f4f4f4;
+  --bw-surface: #ffffff;
+  --bw-surface-2: #e8e8e8;
+  --bw-field: #f4f4f4;
+  --bw-line: #e0e0e0;
+  --bw-line-strong: #8d8d8d;
+  --bw-fg: #161616;
+  --bw-muted: #525252;
+  --bw-primary: #0f62fe;
+  --bw-primary-hover: #0353e9;
+  --bw-on-primary: #ffffff;
+  --bw-on-danger: #ffffff;
+  --bw-on-success: #ffffff;
+  --bw-link: #0043ce;
+  --bw-success: #198038;
+  --bw-danger: #da1e28;
+  --bw-warning: #8e6a00;
+}
+
+.dark {
+  --bw-bg: #161616;
+  --bw-surface: #262626;
+  --bw-surface-2: #393939;
+  --bw-field: #393939;
+  --bw-line: #393939;
+  --bw-line-strong: #6f6f6f;
+  --bw-fg: #f4f4f4;
+  --bw-muted: #a8a8a8;
+  --bw-primary: #0f62fe;
+  --bw-primary-hover: #0353e9;
+  --bw-on-primary: #ffffff;
+  --bw-on-danger: #161616;
+  --bw-on-success: #161616;
+  --bw-link: #78a9ff;
+  --bw-success: #42be65;
+  --bw-danger: #fa4d56;
+  --bw-warning: #f1c21b;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bw-bg);
+    color: var(--bw-fg);
+    min-width: 320px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--bw-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.25rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--bw-primary);
+    color: var(--bw-on-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--bw-primary-hover);
+  }
+  .btn-secondary {
+    background: var(--bw-surface-2);
+    color: var(--bw-fg);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+  .btn-outline {
+    border: 1px solid var(--bw-line-strong);
+    color: var(--bw-fg);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: var(--bw-surface-2);
+  }
+  .btn-danger {
+    background: var(--bw-danger);
+    color: var(--bw-on-danger);
+  }
+  .btn-danger:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+  .field {
+    width: 100%;
+    background: var(--bw-field);
+    color: var(--bw-fg);
+    border: 0;
+    border-bottom: 1px solid var(--bw-line-strong);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .field::placeholder {
+    color: var(--bw-muted);
+    opacity: 0.8;
+  }
+  .field[aria-invalid="true"] {
+    border-bottom: 2px solid var(--bw-danger);
+  }
+  .card {
+    background: var(--bw-surface);
+    border: 1px solid var(--bw-line);
+    border-radius: 0.375rem;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

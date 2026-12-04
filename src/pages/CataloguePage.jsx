@@ -49,7 +49,7 @@ export default function CataloguePage() {
   const buyAgain = useMemo(() => purchasedBookIds(orders).map((id) => books.find((b) => b.id === id)).filter(Boolean).slice(0, 6), [orders, books])
   const recommended = useMemo(() => recommendFromHistory(books, orders, [], 6), [books, orders])
 
-  const chip = (active) => `shrink-0 rounded-full border px-3 py-1 text-sm ${active ? 'border-primary bg-primary text-white' : 'border-line-strong text-muted hover:text-fg'}`
+  const chip = (active) => `shrink-0 rounded-full border px-3 py-1 text-sm ${active ? 'border-primary bg-primary text-on-primary' : 'border-line-strong text-muted hover:text-fg'}`
 
   return (
     <div className="mx-auto flex max-w-[1400px] gap-6 px-4 py-4 sm:px-6">

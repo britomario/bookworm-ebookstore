@@ -12,6 +12,9 @@
   --color-muted: var(--bw-muted);
   --color-primary: var(--bw-primary);
   --color-primary-hover: var(--bw-primary-hover);
+  --color-on-primary: var(--bw-on-primary);
+  --color-on-danger: var(--bw-on-danger);
+  --color-on-success: var(--bw-on-success);
   --color-link: var(--bw-link);
   --color-success: var(--bw-success);
   --color-danger: var(--bw-danger);
@@ -30,6 +33,9 @@
   --bw-muted: #525252;
   --bw-primary: #0f62fe;
   --bw-primary-hover: #0353e9;
+  --bw-on-primary: #ffffff;
+  --bw-on-danger: #ffffff;
+  --bw-on-success: #ffffff;
   --bw-link: #0043ce;
   --bw-success: #198038;
   --bw-danger: #da1e28;
@@ -47,6 +53,9 @@
   --bw-muted: #a8a8a8;
   --bw-primary: #0f62fe;
   --bw-primary-hover: #0353e9;
+  --bw-on-primary: #ffffff;
+  --bw-on-danger: #161616;
+  --bw-on-success: #161616;
   --bw-link: #78a9ff;
   --bw-success: #42be65;
   --bw-danger: #fa4d56;
@@ -91,7 +100,7 @@
   }
   .btn-primary {
     background: var(--bw-primary);
-    color: #fff;
+    color: var(--bw-on-primary);
   }
   .btn-primary:hover:not(:disabled) {
     background: var(--bw-primary-hover);
@@ -112,7 +121,7 @@
   }
   .btn-danger {
     background: var(--bw-danger);
-    color: #fff;
+    color: var(--bw-on-danger);
   }
   .btn-danger:hover:not(:disabled) {
     filter: brightness(0.92);

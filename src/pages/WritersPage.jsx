@@ -27,7 +27,7 @@ export default function WritersPage() {
           {writers.map((w) => (
             <li key={w.name}>
               <Link to={`/?author=${encodeURIComponent(w.name)}`} className="card flex items-center gap-3 p-3 hover:border-line-strong">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white" aria-hidden="true">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-on-primary" aria-hidden="true">
                   {w.name
                     .replace(/^Dr\.\s*/, '')
                     .split(' ')

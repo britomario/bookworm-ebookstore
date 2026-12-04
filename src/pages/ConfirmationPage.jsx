@@ -18,7 +18,7 @@ export default function ConfirmationPage() {
     <div className="relative flex min-h-[calc(100vh-3.5rem)] items-center justify-center overflow-hidden p-4 py-10">
       <BookBackdrop />
       <section className="card relative w-full max-w-xl p-6 text-center shadow-2xl" aria-labelledby="done-title">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-success text-white">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-success text-on-success">
           <CheckIcon className="h-6 w-6" />
         </div>
         <h1 id="done-title" className="mt-3 font-medium" role="status">

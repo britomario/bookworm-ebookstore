@@ -219,7 +219,7 @@ export default function ProductPage() {
               About the writer
             </h2>
             <div className="flex gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-white" aria-hidden="true">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-on-primary" aria-hidden="true">
                 {initials}
               </div>
               <div className="text-sm">

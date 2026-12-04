@@ -100,7 +100,7 @@ export default function Header() {
           </button>
           <Link to="/cart" className="relative rounded p-2 hover:bg-surface-2" aria-label={`Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}>
             <CartIcon />
-            {cartCount > 0 && <span className="absolute right-0 top-0 min-w-4 rounded-full bg-danger px-1 text-center text-[10px] font-bold leading-4 text-white">{cartCount}</span>}
+            {cartCount > 0 && <span className="absolute right-0 top-0 min-w-4 rounded-full bg-danger px-1 text-center text-[10px] font-bold leading-4 text-on-danger">{cartCount}</span>}
           </Link>
           <AccountMenu />
         </div>

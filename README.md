@@ -33,6 +33,7 @@ Extras from the wireframes: wishlist, "My Writers", reviews with star rating, se
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
+npm test         # unit tests for src/utils (Vitest)
 ```
 
 Demo account (also shown on the login page):

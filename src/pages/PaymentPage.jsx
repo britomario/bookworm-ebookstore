@@ -83,7 +83,7 @@ export default function PaymentPage() {
   )
 
   return (
-    <div className="relative flex min-h-[calc(100vh-3.5rem)] items-center justify-center overflow-hidden p-4 py-10">
+    <div className="relative flex flex-1 items-center justify-center overflow-hidden p-4 py-10">
       <BookBackdrop />
       <form onSubmit={onPay} noValidate className="card relative w-full max-w-2xl overflow-hidden shadow-2xl">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">

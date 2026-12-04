@@ -5,6 +5,7 @@ import BookCover from '../components/BookCover'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { HeartIcon } from '../components/Icons'
 import { Spinner } from '../components/Loading'
+import PageContainer from '../components/PageContainer'
 import { RatingInput, Stars } from '../components/Stars'
 import { useStore } from '../context/StoreContext'
 import { useBooks } from '../hooks/useBooks'
@@ -115,7 +116,7 @@ export default function ProductPage() {
   const book = books.find((b) => b.id === id)
   if (!book) {
     return (
-      <div className="mx-auto max-w-md p-10 text-center">
+      <div className="mx-auto w-full max-w-md p-10 text-center">
         <h1 className="text-xl font-semibold">Book not found</h1>
         <p className="mt-1 text-sm text-muted">This book is no longer in our catalogue.</p>
         <Link to="/" className="btn btn-primary mt-4">
@@ -143,7 +144,7 @@ export default function ProductPage() {
     .slice(0, 3)
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
+    <PageContainer className="py-4">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: book.category, to: `/?category=${encodeURIComponent(book.category)}` }, { label: book.title }]} />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -260,6 +261,6 @@ export default function ProductPage() {
           </ul>
         </aside>
       </div>
-    </div>
+    </PageContainer>
   )
 }

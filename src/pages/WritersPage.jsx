@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { Spinner } from '../components/Loading'
+import PageContainer from '../components/PageContainer'
 import { useBooks } from '../hooks/useBooks'
 
 export default function WritersPage() {
@@ -15,7 +16,7 @@ export default function WritersPage() {
   ).sort((a, b) => b.titles.length - a.titles.length || a.name.localeCompare(b.name))
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
+    <PageContainer className="py-4">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'My Writers' }]} />
       <h1 className="mb-4 text-xl font-semibold">My Writers</h1>
       {loading ? (
@@ -46,6 +47,6 @@ export default function WritersPage() {
           ))}
         </ul>
       )}
-    </div>
+    </PageContainer>
   )
 }

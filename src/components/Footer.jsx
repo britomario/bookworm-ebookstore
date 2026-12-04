@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
+import PageContainer from './PageContainer'
 
 export default function Footer() {
   return (
     <footer className="mt-10 border-t border-line bg-surface text-sm">
-      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
+      <PageContainer className="grid gap-6 py-8 sm:grid-cols-3">
         <div>
           <p className="font-bold">Book Worm</p>
           <p className="mt-2 text-muted">Your neighbourhood bookstore, now online. Browse, select and buy books in a few taps.</p>
@@ -36,7 +37,7 @@ export default function Footer() {
             <li>1 gift point = ₹1 at checkout</li>
           </ul>
         </div>
-      </div>
+      </PageContainer>
       <p className="border-t border-line px-4 py-4 text-center text-xs text-muted">Demo store built for a front-end capstone. No real payments are processed.</p>
     </footer>
   )

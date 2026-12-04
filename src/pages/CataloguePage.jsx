@@ -4,6 +4,7 @@ import AddToCartButton from '../components/AddToCartButton'
 import BookCard from '../components/BookCard'
 import { SearchIcon } from '../components/Icons'
 import { SkeletonGrid } from '../components/Loading'
+import PageContainer from '../components/PageContainer'
 import { SelectField } from '../components/Field'
 import { CATEGORIES } from '../data/books'
 import { useStore } from '../context/StoreContext'
@@ -52,7 +53,7 @@ export default function CataloguePage() {
   const chip = (active) => `shrink-0 rounded-full border px-3 py-1 text-sm ${active ? 'border-primary bg-primary text-on-primary' : 'border-line-strong text-muted hover:text-fg'}`
 
   return (
-    <div className="mx-auto flex max-w-[1400px] gap-6 px-4 py-4 sm:px-6">
+    <PageContainer className="flex gap-6 py-4">
       <aside className="hidden w-52 shrink-0 lg:block">
         <nav aria-label="Categories" className="sticky top-20">
           <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Categories</h2>
@@ -204,6 +205,6 @@ export default function CataloguePage() {
           )}
         </div>
       </div>
-    </div>
+    </PageContainer>
   )
 }

@@ -22,7 +22,7 @@ export default function OrdersPage() {
   const [toCancel, setToCancel] = useState(null)
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-4 sm:px-6">
+    <div className="mx-auto w-full max-w-4xl px-4 py-4 sm:px-6">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'My Orders' }]} />
       <h1 className="mb-1 text-xl font-semibold">My Orders</h1>
       <p className="mb-4 text-xs text-muted">Buy your favourites again in one tap. Orders can be cancelled within 48 hours of purchase.</p>

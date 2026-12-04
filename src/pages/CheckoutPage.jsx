@@ -6,6 +6,7 @@ import Breadcrumbs from '../components/Breadcrumbs'
 import { SelectField, TextField } from '../components/Field'
 import { CardIcon } from '../components/Icons'
 import { SkeletonGrid } from '../components/Loading'
+import PageContainer from '../components/PageContainer'
 import QuantityStepper from '../components/QuantityStepper'
 import { useStore } from '../context/StoreContext'
 import { useCartLines } from '../hooks/useCartLines'
@@ -71,15 +72,15 @@ export default function CheckoutPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
+      <PageContainer className="py-4">
         <SkeletonGrid count={2} />
-      </div>
+      </PageContainer>
     )
   }
 
   if (lines.length === 0) {
     return (
-      <div className="mx-auto max-w-md p-10 text-center">
+      <div className="mx-auto w-full max-w-md p-10 text-center">
         <h1 className="text-xl font-semibold">Nothing to check out</h1>
         <p className="mt-1 text-sm text-muted">Add a book to your cart first.</p>
         <Link to="/" className="btn btn-primary mt-4">
@@ -92,7 +93,7 @@ export default function CheckoutPage() {
   const itemsLabel = lines.reduce((n, l) => n + l.qty, 0)
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
+    <PageContainer className="py-4">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Shopping Cart', to: '/cart' }, { label: 'Checkout' }]} />
       <h1 className="mb-3 text-xl font-semibold">Checkout</h1>
 
@@ -242,6 +243,6 @@ export default function CheckoutPage() {
           </div>
         </section>
       </form>
-    </div>
+    </PageContainer>
   )
 }

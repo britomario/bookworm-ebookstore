@@ -42,7 +42,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
+    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden p-4">
       <BookBackdrop />
       <main className="card relative w-full max-w-sm p-6 shadow-2xl">
         <h1 className="text-2xl font-bold">Book Worm</h1>

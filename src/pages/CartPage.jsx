@@ -5,6 +5,7 @@ import BookCover from '../components/BookCover'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { TrashIcon } from '../components/Icons'
 import { SkeletonGrid } from '../components/Loading'
+import PageContainer from '../components/PageContainer'
 import QuantityStepper from '../components/QuantityStepper'
 import { useStore } from '../context/StoreContext'
 import { useBooks } from '../hooks/useBooks'
@@ -22,7 +23,7 @@ export default function CartPage() {
   const remaining = FREE_DELIVERY_THRESHOLD - subtotal
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
+    <PageContainer className="py-4">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Shopping Cart' }]} />
       <h1 className="mb-4 text-xl font-semibold">Shopping Cart</h1>
 
@@ -103,6 +104,6 @@ export default function CartPage() {
           </div>
         </section>
       )}
-    </div>
+    </PageContainer>
   )
 }

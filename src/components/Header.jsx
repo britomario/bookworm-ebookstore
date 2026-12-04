@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { CartIcon, CloseIcon, MenuIcon, MoonIcon, SunIcon, UserIcon } from './Icons'
+import PageContainer from './PageContainer'
 import { useAuth } from '../context/AuthContext'
 import { useStore } from '../context/StoreContext'
 import { useTheme } from '../hooks/useTheme'
@@ -73,7 +74,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface">
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-3 sm:px-6">
+      <PageContainer className="flex h-14 items-center gap-2">
         <button
           type="button"
           className="rounded p-2 hover:bg-surface-2 md:hidden"
@@ -104,9 +105,9 @@ export default function Header() {
           </Link>
           <AccountMenu />
         </div>
-      </div>
+      </PageContainer>
       {menuOpen && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line px-3 py-2 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line px-4 py-2 sm:px-6 md:hidden">
           <ul className="flex flex-col">
             {NAV.map((item) => (
               <li key={item.to}>

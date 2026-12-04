@@ -3,6 +3,7 @@ import AddToCartButton from '../components/AddToCartButton'
 import BookCard from '../components/BookCard'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { SkeletonGrid } from '../components/Loading'
+import PageContainer from '../components/PageContainer'
 import { useStore } from '../context/StoreContext'
 import { useBooks } from '../hooks/useBooks'
 
@@ -12,7 +13,7 @@ export default function WishlistPage() {
   const saved = wishlist.map((id) => books.find((b) => b.id === id)).filter(Boolean)
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6">
+    <PageContainer className="py-4">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'My Wishlist' }]} />
       <h1 className="mb-4 text-xl font-semibold">My Wishlist</h1>
       {loading && wishlist.length > 0 ? (
@@ -34,6 +35,6 @@ export default function WishlistPage() {
           ))}
         </div>
       )}
-    </div>
+    </PageContainer>
   )
 }
